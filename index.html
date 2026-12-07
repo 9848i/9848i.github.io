@@ -17,6 +17,20 @@ section{padding:66px 0}.section-head{margin-bottom:25px}.kicker{color:var(--blue
 .clock-section{padding-top:0}.clock-card{background:linear-gradient(120deg,#101d35,#1e3c65);color:white;border-radius:18px;padding:22px 26px;display:flex;align-items:center;justify-content:space-between;gap:18px;box-shadow:0 12px 28px #12284a20}.clock-label{color:#b9c9df;font-size:13px}.clock-time{font:700 clamp(30px,5vw,46px) Inter,sans-serif;letter-spacing:1px;direction:ltr}.clock-period{color:#a9c9ff;font-weight:700}.clock-date{color:#e0e9f6;font-size:15px}
 /* Cyber tools */
 .tools-section{background:#edf3fa}.tool-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.tool-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 25px #1b315008}.tool-card h3{margin:0 0 5px;font-size:20px}.tool-desc{color:var(--muted);font-size:13px;margin:0 0 15px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:13px;font-weight:700;color:#344258}.field input,.field textarea,.field select{width:100%;border:1px solid #d9e1ec;border-radius:10px;padding:11px 12px;background:#fbfcfe;color:var(--ink);outline:none}.field textarea{min-height:100px;resize:vertical}.field input:focus,.field textarea:focus{border-color:#6c9be3;box-shadow:0 0 0 3px #2166c51a}.btn-row{display:flex;gap:9px;flex-wrap:wrap}.action{border:0;border-radius:10px;padding:10px 15px;background:#2166c5;color:#fff;font-weight:700;cursor:pointer}.action.secondary-action{background:#eaf1fc;color:#1d4f91}.action:disabled{opacity:.55;cursor:not-allowed}.output{background:#f4f7fb;border:1px solid #e2e8f0;border-radius:10px;padding:12px;min-height:46px;overflow-wrap:anywhere;white-space:pre-wrap;font:13px/1.65 ui-monospace,monospace;direction:ltr;text-align:left}.status{font-size:12px;color:var(--green);min-height:22px;margin-top:7px}.range-row{display:flex;align-items:center;gap:12px}.range-row input{flex:1}.checks{display:flex;flex-wrap:wrap;gap:12px;font-size:13px}.checks label{display:flex;align-items:center;gap:5px}.strength{height:7px;border-radius:10px;background:#e8edf4;overflow:hidden;margin-top:8px}.strength span{display:block;height:100%;width:0;background:#1b9b76;transition:width .2s}.notice{font-size:12px;color:#69778c;margin-top:12px}.contact{background:var(--navy);color:#fff}.contact .section-head p{color:#bdcbe0}.contact-card{border:1px solid #ffffff2c;border-radius:16px;padding:24px;color:#dce6f5}.social-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}.social-link{padding:9px 14px;border:1px solid #ffffff55;border-radius:10px}.social-link:hover{background:#ffffff15}footer{background:#0b1629;color:#a9b6ca;padding:20px 0;font-size:12px}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}[data-en]{display:none}.en [data-ar]{display:none}.en [data-en]{display:initial}.en div[data-en],.en p[data-en],.en h1[data-en],.en h2[data-en],.en h3[data-en],.en span[data-en]{display:block}.en .hero-cta [data-en],.en .navlinks [data-en],.en .btn[data-en]{display:inline-flex}.en .fact{direction:ltr}.en .fact strong{text-align:left}.en .article-block,.en .article-intro,.en .conclusion{text-align:left}.en .article-block h3{flex-direction:row}.en .meta{direction:ltr}.en .tool-card{direction:ltr;text-align:left}.en .field label{text-align:left}
+
+/* Link security checker */
+.link-checker{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 25px #1b315008}
+.link-checker .field{margin-top:14px}
+.link-result{display:none;margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:16px;background:#f7f9fc}
+.link-result.show{display:block}
+.link-score{font-weight:700;font-size:18px;margin-bottom:8px}
+.link-findings{padding-inline-start:22px;margin:8px 0}
+.link-findings li{margin:5px 0}
+.link-safe-note{font-size:12px;color:var(--muted);margin-top:12px}
+.link-result.risk-high{border-color:#e7b6b6;background:#fff5f5}
+.link-result.risk-medium{border-color:#efd6a2;background:#fffbf1}
+.link-result.risk-low{border-color:#b9dfd0;background:#f2fbf7}
+
 @media(max-width:800px){.navlinks{display:none}.menu{display:block}.hero-grid{grid-template-columns:1fr;gap:28px}.portrait{width:170px}.about-grid,.cards,.tool-grid,.article-top{grid-template-columns:1fr}.article-art{min-height:190px}.clock-card{align-items:flex-start;flex-direction:column}.signature{align-items:flex-start;flex-direction:column}section{padding:48px 0}.article-shell{padding:15px}.article-title h2{font-size:25px}}
 </style></head>
 <body>
@@ -42,6 +56,35 @@ section{padding:66px 0}.section-head{margin-bottom:25px}.kicker{color:var(--blue
 <div class="tool-card"><h3>🔐 مختبر التشفير AES-GCM</h3><p class="tool-desc">شفّر نصاً باستخدام عبارة سرية، ثم استخدم العبارة نفسها لفك التشفير.</p><div class="field"><label for="plainText">النص المراد تشفيره</label><textarea id="plainText" placeholder="اكتب النص هنا..."></textarea></div><div class="field"><label for="aesPassword">عبارة التشفير السرية</label><input id="aesPassword" type="password" autocomplete="new-password" placeholder="اكتب عبارة سرية قوية"></div><div class="btn-row"><button class="action" id="encryptBtn">تشفير النص</button><button class="action secondary-action" id="decryptBtn">فك التشفير</button></div><div class="field"><label for="cipherOutput">الناتج المشفر / النص بعد فك التشفير</label><textarea id="cipherOutput" class="output" placeholder="سيظهر الناتج هنا..."></textarea></div><div class="btn-row"><button class="action secondary-action" id="copyCipher">نسخ الناتج</button></div><div class="status" id="aesStatus" aria-live="polite"></div><p class="notice">يستخدم AES-256-GCM مع اشتقاق مفتاح PBKDF2 وملح وIV عشوائيين. احتفظ بعبارة السر؛ لا يمكن استرجاعها إذا فقدتها.</p></div>
 <div style="display:grid;gap:18px;align-content:start"><div class="tool-card"><h3>🗝️ مولّد كلمات المرور</h3><p class="tool-desc">أنشئ كلمة مرور عشوائية محلياً باستخدام مولّد عشوائي آمن في المتصفح.</p><div class="field"><label for="passLength">طول كلمة المرور: <strong id="lengthValue">18</strong></label><div class="range-row"><input id="passLength" type="range" min="8" max="64" value="18"><span>64</span></div></div><div class="checks"><label><input type="checkbox" id="upper" checked> أحرف كبيرة</label><label><input type="checkbox" id="lower" checked> أحرف صغيرة</label><label><input type="checkbox" id="numbers" checked> أرقام</label><label><input type="checkbox" id="symbols" checked> رموز</label></div><div class="field"><label>كلمة المرور الناتجة</label><div class="output" id="passwordOutput">اضغط على توليد كلمة مرور</div><div class="strength"><span id="strengthBar"></span></div><div class="status" id="passwordStatus" aria-live="polite"></div></div><div class="btn-row"><button class="action" id="generatePassword">توليد كلمة مرور</button><button class="action secondary-action" id="copyPassword">نسخ</button></div></div>
 <div class="tool-card"><h3>🧬 مولّد بصمة SHA-256</h3><p class="tool-desc">حوّل نصاً إلى بصمة رقمية (Hash) بطول 256 بت.</p><div class="field"><label for="hashInput">النص</label><textarea id="hashInput" placeholder="أدخل النص المراد حساب بصمته..."></textarea></div><div class="btn-row"><button class="action" id="hashBtn">إنشاء البصمة</button><button class="action secondary-action" id="copyHash">نسخ البصمة</button></div><div class="field"><label>SHA-256</label><div class="output" id="hashOutput">ستظهر البصمة هنا...</div></div><div class="status" id="hashStatus" aria-live="polite"></div><p class="notice">SHA-256 دالة تجزئة أحادية الاتجاه وليست تشفيراً؛ لا يمكن فك البصمة لإعادة النص الأصلي.</p></div></div></div></div></section>
+
+<section id="link-checker" class="tools-section">
+ <div class="wrap">
+  <div class="section-head">
+   <div class="kicker">LINK SECURITY</div>
+   <h2><span data-ar>فاحص الروابط الأمني</span><span data-en>Link Security Checker</span></h2>
+   <p><span data-ar>تحليل أولي لمؤشرات الخطر في الرابط قبل فتحه.</span><span data-en>Check a URL for common warning signs before opening it.</span></p>
+  </div>
+  <div class="link-checker">
+   <h3><span data-ar>🔎 افحص رابطاً مشبوهاً</span><span data-en>🔎 Inspect a suspicious link</span></h3>
+   <p class="tool-desc"><span data-ar>أدخل الرابط كما وصلك، من دون فتحه.</span><span data-en>Paste the URL as received, without opening it.</span></p>
+   <div class="field">
+    <label for="urlCheckInput"><span data-ar>الرابط المراد فحصه</span><span data-en>URL to inspect</span></label>
+    <input id="urlCheckInput" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://example.com/login">
+   </div>
+   <div class="btn-row">
+    <button class="action" id="checkUrlBtn" type="button"><span data-ar>تحليل الرابط</span><span data-en>Analyze URL</span></button>
+    <button class="action secondary-action" id="clearUrlBtn" type="button"><span data-ar>مسح</span><span data-en>Clear</span></button>
+   </div>
+   <div class="link-result" id="linkResult" aria-live="polite">
+    <div class="link-score" id="linkScore"></div>
+    <div id="linkSummary"></div>
+    <ul class="link-findings" id="linkFindings"></ul>
+   </div>
+   <p class="link-safe-note"><span data-ar>تنبيه: هذا فحص محلي مبسّط يعتمد على مؤشرات ظاهرة فقط، ولا يفتح الرابط ولا يضمن اكتشاف جميع الروابط الخبيثة. ظهور نتيجة منخفضة المخاطر لا يعني أن الرابط آمن. لا تدخل كلمات مرورك أو بياناتك الحساسة في روابط غير موثوقة.</span><span data-en>Note: This is a limited local check of visible indicators. It does not open the URL and cannot detect every malicious link. A low-risk result does not prove a link is safe. Never enter passwords or sensitive data on untrusted sites.</span></p>
+  </div>
+ </div>
+</section>
+
 <section class="contact" id="contact"><div class="wrap"><div class="section-head"><div class="kicker">CONTACT</div><h2>التواصل والحسابات الرسمية</h2><p>يمكنك زيارة حساباتي على منصات التواصل عبر الروابط التالية.</p></div><div class="contact-card">للتواصل ومتابعة المحتوى والاهتمامات التقنية، تفضل بزيارة حساباتي:<div class="social-links"><a class="social-link" href="https://www.instagram.com/no.2/" target="_blank" rel="me noopener noreferrer">Instagram ↗</a><a class="social-link" href="https://www.facebook.com/share/1AF3V5GGFN/" target="_blank" rel="me noopener noreferrer">Facebook ↗</a><a class="social-link" href="https://www.tiktok.com/@npwu/" target="_blank" rel="me noopener noreferrer">TikTok ↗</a><a class="social-link" href="https://www.linkedin.com/in/mohammed-al-baqir-shihab-b9b9b9454/" target="_blank" rel="me noopener noreferrer">LinkedIn ↗</a><a class="social-link" href="https://github.com/9848i" target="_blank" rel="me noopener noreferrer">GitHub ↗</a><a class="social-link" href="https://manhom.com/%D8%B4%D8%AE%D8%B5%D9%8A%D8%A7%D8%AA/%D9%85%D8%AD%D9%85%D8%AF-%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%B1-%D8%B4%D9%87%D8%A7%D8%A8/" target="_blank" rel="noopener noreferrer">Manhom – الملف التعريفي ↗</a></div></div></div></section>
 </main><footer><div class="wrap foot"><span>© <span id="year"></span> Mohammed Al-Baqir Shihab</span><span>موقع شخصي تعريفي · بغداد، العراق</span></div></footer>
 <script>
@@ -90,4 +133,63 @@ document.getElementById('copyPassword').addEventListener('click',async()=>{try{a
 // SHA-256 digest (one-way hash)
 document.getElementById('hashBtn').addEventListener('click',async()=>{const text=document.getElementById('hashInput').value;if(!text){document.getElementById('hashStatus').textContent='أدخل نصاً أولاً.';return;}try{const digest=await crypto.subtle.digest('SHA-256',enc.encode(text));document.getElementById('hashOutput').textContent=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');document.getElementById('hashStatus').textContent='تم إنشاء بصمة SHA-256.';}catch(e){document.getElementById('hashStatus').textContent='تعذر إنشاء البصمة. استخدم الموقع عبر HTTPS.';}});
 document.getElementById('copyHash').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('hashOutput').textContent);document.getElementById('hashStatus').textContent='تم نسخ البصمة.';}catch(e){document.getElementById('hashStatus').textContent='حدد البصمة وانسخها يدوياً.';}});
+
+// Local URL risk-indicator checker. It never fetches or opens the submitted URL.
+(function(){
+ const input=document.getElementById('urlCheckInput');
+ const result=document.getElementById('linkResult');
+ const score=document.getElementById('linkScore');
+ const summary=document.getElementById('linkSummary');
+ const findings=document.getElementById('linkFindings');
+ const isEnglish=()=>document.body.classList.contains('en');
+ const labels={
+  invalid:['الرابط غير صالح أو ناقص.','The URL is invalid or incomplete.'],
+  high:['مؤشرات خطر مرتفعة','High-risk indicators detected'],
+  medium:['توجد مؤشرات تستحق الحذر','Warning signs detected'],
+  low:['لم تظهر مؤشرات شائعة كثيرة','Few common warning signs found'],
+  invalidScheme:['استخدم الرابط بروتوكولاً غير مألوف.','The URL uses an unusual protocol.'],
+  http:['الرابط لا يستخدم HTTPS؛ الاتصال قد لا يكون مشفّراً.','The URL does not use HTTPS; the connection may not be encrypted.'],
+  credentials:['يحتوي الرابط على بيانات اعتماد قبل اسم النطاق.','The URL contains credentials before the hostname.'],
+  ip:['يستخدم عنوان IP مباشرة بدلاً من اسم نطاق مألوف.','The URL uses a raw IP address instead of a familiar domain name.'],
+  short:['الرابط يستخدم خدمة اختصار؛ الوجهة النهائية غير واضحة من النص وحده.','The URL uses a shortening service, so its final destination is not clear from the text alone.'],
+  puny:['اسم النطاق يحتوي على أحرف دولية/ترميز Punycode؛ تحقق من شكله بعناية.','The hostname contains internationalized/Punycode characters; inspect it carefully.'],
+  at:['يحتوي الرابط على الرمز @ الذي قد يُستخدم لإرباك قراءة الوجهة.','The URL contains @, which can make the destination confusing.'],
+  port:['يستخدم الرابط منفذاً غير افتراضي.','The URL uses a non-default port.'],
+  suspicious:['يحتوي الرابط على كلمات شائعة في رسائل الاستعجال أو تسجيل الدخول المزيف.','The URL contains terms often used in urgent or fake-login messages.'],
+  many:['الرابط طويل جداً أو يحتوي على ترميز كثيف؛ افحصه بحذر.','The URL is unusually long or heavily encoded; inspect it carefully.'],
+  subdomain:['يحتوي اسم النطاق على عدة مستويات فرعية؛ تأكد من النطاق الأساسي.','The hostname has several subdomain levels; verify the registrable domain.'],
+  noflag:['لم تظهر في النص مؤشرات شائعة ضمن الفحوصات المحدودة. هذا لا يثبت سلامة الموقع.','No common indicators were found in these limited checks. This does not prove the site is safe.']
+ };
+ function add(key){const li=document.createElement('li');li.textContent=labels[key][isEnglish()?1:0];findings.appendChild(li);}
+ function inspect(){
+  const raw=input.value.trim(); findings.replaceChildren(); result.className='link-result show';
+  if(!raw){score.textContent=labels.invalid[isEnglish()?1:0];summary.textContent='';return;}
+  let url;
+  try{url=new URL(raw.includes('://')?raw:'https://'+raw);}catch(e){score.textContent=labels.invalid[isEnglish()?1:0];summary.textContent='';return;}
+  let points=0, count=0;
+  const flag=(key,weight)=>{add(key);points+=weight;count++;};
+  if(!['http:','https:'].includes(url.protocol))flag('invalidScheme',5);
+  if(url.protocol==='http:')flag('http',2);
+  if(url.username||url.password)flag('credentials',5);
+  const host=url.hostname.toLowerCase();
+  if(/^(\d{1,3}\.){3}\d{1,3}$/.test(host)||host.includes(':'))flag('ip',2);
+  if(/(^|\.)((bit\.ly)|(tinyurl\.com)|(t\.co)|(goo\.gl)|(is\.gd)|(cutt\.ly)|(ow\.ly))$/.test(host))flag('short',2);
+  if(host.includes('xn--'))flag('puny',2);
+  if(raw.includes('@'))flag('at',3);
+  if(url.port && !(['80','443'].includes(url.port)))flag('port',1);
+  if(/login|verify|account|secure|update|password|wallet|bank|confirm|signin|تأكيد|تسجيل|حساب|كلمة.?المرور/i.test(url.href))flag('suspicious',2);
+  if(raw.length>180 || (raw.match(/%[0-9a-f]{2}/gi)||[]).length>8)flag('many',1);
+  if(host.split('.').length>=5)flag('subdomain',1);
+  result.classList.remove('risk-high','risk-medium','risk-low');
+  if(points>=5){result.classList.add('risk-high');score.textContent=labels.high[isEnglish()?1:0]+' · '+(isEnglish()?'Score':'المؤشر')+': '+points;}
+  else if(points>=2){result.classList.add('risk-medium');score.textContent=labels.medium[isEnglish()?1:0]+' · '+(isEnglish()?'Score':'المؤشر')+': '+points;}
+  else{result.classList.add('risk-low');score.textContent=labels.low[isEnglish()?1:0]+' · '+(isEnglish()?'Score':'المؤشر')+': '+points;}
+  summary.textContent=isEnglish()?'Host: '+host:'النطاق: '+host;
+  if(!count)add('noflag');
+ }
+ document.getElementById('checkUrlBtn').addEventListener('click',inspect);
+ input.addEventListener('keydown',e=>{if(e.key==='Enter')inspect();});
+ document.getElementById('clearUrlBtn').addEventListener('click',()=>{input.value='';result.className='link-result';findings.replaceChildren();score.textContent='';summary.textContent='';input.focus();});
+})();
+
 </script></body></html>
